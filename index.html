@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kad Gores Markah Ayam</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff6dc;--card:#ffffff;--ink:#3b2a14;--mute:#7a6648;--accent:#e8452c;--gold:#f5b82e;--line:#f0dca8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#241a0c;--card:#35270f;--ink:#fff2d4;--mute:#cdb68a;--line:#5a4420}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Baloo 2",system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;display:flex;justify-content:center;padding:20px 14px 40px}
+.wrap{width:100%;max-width:420px;text-align:center}
+h1{font-size:26px;margin:4px 0 0;font-weight:800}
+.sub{color:var(--mute);margin:0 0 14px;font-size:15px}
+.chick{width:120px;height:120px;margin:0 auto;animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-3deg)}}
+.panel{background:var(--card);border:3px solid var(--line);border-radius:20px;padding:18px}
+input{width:100%;font:inherit;font-size:20px;text-align:center;padding:10px;border:2px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);letter-spacing:1px}
+button{font:inherit;font-weight:700;font-size:18px;margin-top:12px;padding:10px 22px;border:0;border-radius:999px;background:var(--accent);color:#fff;cursor:pointer}
+.err{color:var(--accent);min-height:24px;margin:8px 0 0;font-size:15px}
+.hide{display:none}
+.scratch{position:relative;width:100%;aspect-ratio:16/10;border-radius:16px;overflow:hidden;border:3px solid var(--gold);touch-action:none;user-select:none}
+.under{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px;background:radial-gradient(circle at 50% 30%,#fff9d6,#ffe49a);color:#3b2a14}
+.under .m{font-size:54px;font-weight:800;line-height:1}
+.under .m small{font-size:20px}
+.under .g{font-size:20px;font-weight:700;color:#c8321b}
+.under .q{font-size:14px;line-height:1.25;margin-top:4px}
+canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;transition:opacity .6s}
+.hint{color:var(--mute);font-size:14px;margin:10px 0 0}
+.fall{position:fixed;top:-30px;font-size:26px;pointer-events:none;animation:fall linear forwards;z-index:9}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.note{color:var(--mute);font-size:12px;margin-top:16px}
+</style></head><body>
+<div class="wrap">
+<svg class="chick" viewBox="0 0 120 120" aria-hidden="true">
+<ellipse cx="60" cy="108" rx="30" ry="6" fill="#000" opacity=".12"/>
+<path d="M50 24q4-14 10-4q4-14 10 0q8-6 4 10z" fill="#e8452c" stroke="#8c1f10" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="60" cy="62" r="40" fill="#fff" stroke="#3b2a14" stroke-width="3.5"/>
+<path d="M22 66q-14 6-8 20q10-2 16-10z" fill="#fff" stroke="#3b2a14" stroke-width="3.5" stroke-linejoin="round"/>
+<circle cx="46" cy="54" r="7" fill="#3b2a14"/><circle cx="48" cy="52" r="2.4" fill="#fff"/>
+<circle cx="76" cy="54" r="7" fill="#3b2a14"/><circle cx="78" cy="52" r="2.4" fill="#fff"/>
+<path d="M54 64l7 12l7-12z" fill="#f5a21e" stroke="#3b2a14" stroke-width="3" stroke-linejoin="round"/>
+<path d="M60 80q-2 12 0 16q8-2 6-10" fill="#e8452c" stroke="#8c1f10" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="34" cy="68" r="6" fill="#ff9d8a" opacity=".7"/><circle cx="88" cy="68" r="6" fill="#ff9d8a" opacity=".7"/>
+<path d="M50 100v8m20-8v8m-24 0h8m12 0h8" stroke="#f5a21e" stroke-width="4" stroke-linecap="round"/>
+</svg>
+<h1>Kad Gores Markah</h1>
+<p class="sub">Ujian 1 · DAC 2323</p>
+
+<div class="panel" id="p1">
+<p style="margin:0 0 10px">Masukkan No. Kad Pengenalan kamu</p>
+<input id="ic" inputmode="numeric" autocomplete="off" placeholder="cth: 080101010001" maxlength="14">
+<div class="err" id="err"></div>
+<button id="go">Cari kad saya 🐣</button>
+</div>
+
+<div class="panel hide" id="p2">
+<p class="sub" id="hi" style="font-size:20px;font-weight:700;color:var(--ink)"></p>
+<div class="scratch" id="sc">
+<div class="under"><div class="m" id="m"></div><div class="g" id="g"></div><div class="q" id="q"></div></div>
+<canvas id="cv"></canvas>
+</div>
+<p class="hint" id="hint">Gores kad emas dengan jari kamu! ✨</p>
+<button id="again" class="hide">Semak kad lain</button>
+</div>
+<p class="note">Data markah disulitkan. Hanya No. KP yang betul boleh membuka kad.</p>
+</div>
+<script>
+const DATA={"salt":"ayam-dac2323-u1","items":{"7c6e1686eff2437822c95dfd5437d575cb82a39755409870918c22ec2bcd63d2":{"iv":"ZRHBEi/SggG9YcVd","ct":"PQm2HAIDJvAIveuoqqAcHzqdEZbDtNvghliV8wU+/zG1QokOXA=="},"e29f42c84459db44eca8b32e64cc8fa190eb7f688abef1b473af2fc9559df3a4":{"iv":"ngfQnR58aZuKQPZ5","ct":"PQ1PxsNAwEM8axD6vzgNI+CIn+ENahxsG7/o6JoEQmrAB1XwREA="},"50de25d973e8d249430049f0228dbac6a1600aa7f0fefcaeb6952cff0b4d0406":{"iv":"zb9Zyp1bDY7gZ9nK","ct":"Vm9vOwpg+4P+UX6ndoMW6AyX3ZHtEZyiWB5BWCkwCZ70NDZ2DDI="},"1c48c7099829e5a3718099ad98330983d629da7cfc3de5a47fdc35004364ae7f":{"iv":"Dcsq6YHckKwGVDfw","ct":"maAJGRf3Z8NdlsLjBt2hiLm/znLQ5k6UmnlYVJn9gKZFV4ps"},"e2824bb5f269cca8fc45d2a5f2962f54f61f14dd01cf41a5aafa870c4c61ffe2":{"iv":"HSynRsKZfEY4zi/U","ct":"E9u3fpbZC47E2/J1ctzu4mSK7Yf25INVtm4B+vkXoj9x20RiS1hTnx1b"},"3c73002ddd0e0934c322e8afb8252864adffe05b6517431f9786a3621e9700b4":{"iv":"g19XbFq7idq+VCLq","ct":"nJ+sXGO4U6fM8rzYTfhRx8ktFTH0w93deFw7J092rgFLs41a/kmu"},"5378271ddb20e4c512ab8eeb9c8515fdf7876ac9e70e22c65424f0beb8c78c2c":{"iv":"CJsN+6FcLJ6z8gQr","ct":"mggExyEvxFxrMVg2mMJAnEy28EOCsdyGGeKQSlG/dxeYu5xchEzV"},"5bd6d28c097b29999b956a26ea051fdefcb13c51cc61592d81419040bdfd4ead":{"iv":"ra/oS5W+CdHMyD3J","ct":"D5i/XhzoYIDcpAPCGCO9TQE9R2U5yF3bNSupFu7ULVhVfqq/8NtF"},"fde65e6ae9655fba8e86f2dbf6825fbb808a82db085e9a1455b65c80fbf1e3fc":{"iv":"tDN500GuSFGwWRg0","ct":"v+UH6BP8ga0RoQVSjD1Xz+fP+Y2N5qkiBcXJfBJATVSef1lUNaj8"},"2a23964a28e7d4a12b64d146cdc6e4f27c02fdab16a6c19c9d7520e607d6355e":{"iv":"jqCwUFrkVUXAyxHB","ct":"Obk48cUw91IsyLNCDhEhjEyhS3hhXRdILC4zWw951obJNVkUd6nj"},"296c8cb9c3c2ea0fca25014372f889658e3d86a8fdbe23e564a7ce8108e127c2":{"iv":"u8cyXwpInNJPyOHg","ct":"Chy8RxIRQ1vfMBuW10uFRCaEw17AOkl7ChkZ3zmSYmorNjpLnw=="},"d93c78e9dfefa96be09611f9daeec6155a7af09d71d6f6e36d00bf77131890fc":{"iv":"MWpiTsbHQg3/aut7","ct":"oEMCXwa4hbzm/ZBcDHNSMrEDCYo79h8f281UwwXOLcM5oNMX+Q/SI7QG"},"5621aed1c1e3ca16920f2aeadc1d6a3579bd0a0e3878677ffe6aed6232fde99f":{"iv":"JRuKLtVIHTXi75sz","ct":"dPKjdbqZTzxXL3nENPmb2pvpKkfK1V6DBfWHYD4N/gIi9j/wJneBjGhD"},"fca85a5ea4a825b57c552c039e872ece9ebfb34fc605ee8723a65e5763fb86cc":{"iv":"wcapo8kJDiyXO0CT","ct":"Mi5wltNHrWxNcopVuW1bgACONhq9dZKOcN78K0o35w1aOT0="}}};
+const GR=[[90,"A+","4.00","Kokokkk! Ayam jantan juara! Kamu terbang paling tinggi dalam reban! 🏆"],[80,"A","3.67","Hebat! Kamu bertelur emas hari ini! 🥚✨"],[75,"A-","3.50","Cantik! Sikit lagi nak jadi juara reban. Teruskan!"],[70,"B+","3.33","Bagus! Kepak kamu dah kuat, jangan berhenti mengepak!"],[65,"B","3.00","Elok! Kamu sedang membesar dengan sihat. 🐥"],[60,"B-","2.67","Boleh tahan! Patuk lagi sikit ilmu, mesti naik."],[55,"C+","2.33","Okey! Anak ayam pun mula dari kecil. Rajin lagi ya."],[50,"C","2.00","Lulus, tapi jangan puas dulu. Mari kita kais lebih dalam!"],[45,"C-","1.67","Hampir-hampir! Kais ilmu lagi, rezeki ada di tanah. 🌾"],[40,"D+","1.33","Jangan sedih. Ayam yang jatuh boleh bangun semula!"],[35,"D","1.00","Masih ada harapan! Jumpa pensyarah, kita baiki sama-sama."],[20,"E","0.67","Ini baru permulaan. Setiap ayam pernah tersandung. Jom cuba lagi!"],[0,"F","0.00","Jangan putus asa. Esok matahari terbit, kokok semula! Jumpa pensyarah ya. 💛"]];
+const $=i=>document.getElementById(i),te=new TextEncoder();
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");
+const un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function lookup(ic){
+ const h=hex(await crypto.subtle.digest("SHA-256",te.encode(DATA.salt+ic)));
+ const e=DATA.items[h]; if(!e)return null;
+ const km=await crypto.subtle.importKey("raw",te.encode(ic),"PBKDF2",false,["deriveKey"]);
+ const k=await crypto.subtle.deriveKey({name:"PBKDF2",salt:te.encode(DATA.salt),iterations:100000,hash:"SHA-256"},km,{name:"AES-GCM",length:256},false,["decrypt"]);
+ try{return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:un(e.iv)},k,un(e.ct))))}catch(x){return null}
+}
+const cv=$("cv"),ctx=cv.getContext("2d");let drawing=false,moves=0,done=false,dpr=1;
+function foil(){
+ const r=cv.getBoundingClientRect();dpr=window.devicePixelRatio||1;
+ cv.width=r.width*dpr;cv.height=r.height*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+ ctx.globalCompositeOperation="source-over";
+ const g=ctx.createLinearGradient(0,0,r.width,r.height);
+ g.addColorStop(0,"#f7d56a");g.addColorStop(.5,"#e0a21c");g.addColorStop(1,"#f9e08d");
+ ctx.fillStyle=g;ctx.fillRect(0,0,r.width,r.height);
+ ctx.fillStyle="rgba(255,255,255,.35)";
+ for(let i=0;i<60;i++){ctx.beginPath();ctx.arc(Math.random()*r.width,Math.random()*r.height,Math.random()*3+1,0,7);ctx.fill()}
+ ctx.fillStyle="#7a4e00";ctx.textAlign="center";ctx.font="800 30px 'Baloo 2',sans-serif";
+ ctx.fillText("GORES SINI",r.width/2,r.height/2);ctx.font="34px sans-serif";ctx.fillText("🐔",r.width/2,r.height/2+44);
+ ctx.globalCompositeOperation="destination-out";
+}
+function pos(e){const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
+function scratch(e){if(!drawing||done)return;const[x,y]=pos(e);ctx.beginPath();ctx.arc(x,y,20,0,7);ctx.fill();
+ if(++moves%8===0)check()}
+function check(){
+ const d=ctx.getImageData(0,0,cv.width,cv.height).data;let c=0,n=0;
+ for(let i=3;i<d.length;i+=64){n++;if(d[i]===0)c++}
+ if(c/n>.5)reveal()
+}
+function reveal(){if(done)return;done=true;cv.style.opacity=0;cv.style.pointerEvents="none";
+ $("hint").textContent="Tahniah kerana berani menggores! 🐥";$("again").classList.remove("hide");
+ if(window.__score>=50)rain()}
+function rain(){const a=["🥚","🐥","🐣","⭐"];for(let i=0;i<24;i++){const s=document.createElement("div");s.className="fall";s.textContent=a[i%4];s.style.left=Math.random()*100+"vw";s.style.animationDuration=2+Math.random()*2.5+"s";s.style.animationDelay=Math.random()*.8+"s";document.body.appendChild(s);setTimeout(()=>s.remove(),6000)}}
+cv.addEventListener("pointerdown",e=>{drawing=true;cv.setPointerCapture(e.pointerId);scratch(e)});
+cv.addEventListener("pointermove",scratch);
+["pointerup","pointercancel"].forEach(t=>cv.addEventListener(t,()=>{drawing=false;if(!done)check()}));
+async function go(){
+ const ic=$("ic").value.replace(/\D/g,"");$("err").textContent="";
+ if(ic.length!==12){$("err").textContent="No. KP mesti 12 digit.";return}
+ if(!(window.crypto&&crypto.subtle)){$("err").textContent="Kad tak boleh dibuka terus dari fail. Sila buka melalui pautan web (https).";return}
+ $("go").disabled=true;$("go").textContent="Mencari...";
+ const o=await lookup(ic),m=o&&o.m;$("go").disabled=false;$("go").textContent="Cari kad saya 🐣";
+ if(!o){$("err").textContent="No. KP tidak dijumpai. Semak semula ya.";return}
+ const g=GR.find(x=>m>=x[0]);window.__score=m;
+ $("hi").textContent="Hai, "+o.n+"! 🐣";$("m").innerHTML=m+"<small>/100</small>";$("g").textContent="Gred "+g[1]+" · Nilai "+g[2];$("q").textContent=g[3];
+ $("p1").classList.add("hide");$("p2").classList.remove("hide");
+ done=false;moves=0;cv.style.opacity=1;cv.style.pointerEvents="auto";$("again").classList.add("hide");$("hint").textContent="Gores kad emas dengan jari kamu! ✨";
+ foil();
+}
+$("go").onclick=go;$("ic").addEventListener("keydown",e=>{if(e.key==="Enter")go()});
+$("again").onclick=()=>{$("p2").classList.add("hide");$("p1").classList.remove("hide");$("ic").value=""};
+</script></body></html>
